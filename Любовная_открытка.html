@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170d19">
+<title>Открытка для тебя ❤️</title>
+<style>
+:root{--bg:#170d19;--panel:#251725;--accent:#ff557d;--accent2:#ffc0ce;--ink:#fff5f7;--muted:#d8bfc9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#482039 0%,var(--bg) 62%);display:flex;justify-content:center;padding:24px 14px 40px;transition:background 1s ease}
+body.recipient-view{min-height:100svh;align-items:center;padding:clamp(16px,5vh,48px) 14px}
+body.recipient-view main{width:min(760px,100%)}
+body.recipient-view header{padding-top:4px}
+body.recipient-view .lead{display:none}
+body.recipient-view .controls,body.recipient-view footer{display:none!important}
+body.recipient-view .card{border-color:#ffffff30;box-shadow:0 28px 90px #0009,0 0 42px color-mix(in srgb,var(--accent) 18%,transparent)}
+body.recipient-view .stage{min-height:clamp(260px,43vh,430px)}
+
+main{width:min(760px,100%)}
+header{text-align:center;padding:12px 8px 18px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);font:11px Arial,sans-serif}
+h1{font-size:clamp(32px,8vw,56px);font-weight:400;margin:12px 0 8px}
+.lead{color:var(--muted);font:14px/1.6 Arial,sans-serif}
+.card{background:linear-gradient(145deg,#ffffff10,#ffffff04);border:1px solid #ffffff20;border-radius:26px;padding:22px;box-shadow:0 24px 70px #0006;backdrop-filter:blur(8px)}
+.stage{min-height:290px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 58%),radial-gradient(circle,#ffffff12,transparent 70%);isolation:isolate}
+.stage:before,.stage:after{content:"";position:absolute;width:min(64vw,310px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--accent2) 28%,transparent);border-radius:50%;box-shadow:0 0 34px color-mix(in srgb,var(--accent) 20%,transparent),inset 0 0 34px color-mix(in srgb,var(--accent) 12%,transparent);animation:halo 8s ease-in-out infinite;z-index:-1}
+.stage:after{width:min(82vw,390px);animation-delay:-4s;opacity:.5}
+.art{position:relative;z-index:1;margin:0;padding:16px 12px;white-space:pre;text-align:center;font:clamp(9px,2.2vw,16.5px)/1.18 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.02em;color:var(--accent2);-webkit-text-fill-color:var(--accent2);background:linear-gradient(110deg,var(--accent2) 8%,#fff 22%,var(--accent) 38%,#fff2b0 52%,var(--accent2) 70%,var(--accent) 88%);background-size:240% 100%;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent2) 70%,transparent)) drop-shadow(0 18px 22px #0009);animation:float 4.2s ease-in-out infinite,codeShine 5s linear infinite;user-select:none;will-change:transform,filter;max-width:100%;max-height:100%}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.art{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+@keyframes float{0%,100%{transform:translateY(3px) rotateY(-8deg) rotateZ(-1.5deg) scale(.98)}50%{transform:translateY(-8px) rotateY(8deg) rotateZ(1.5deg) scale(1.01)}}
+@keyframes codeShine{0%{background-position:100% 0;filter:drop-shadow(0 0 8px var(--accent2))}50%{filter:drop-shadow(0 0 25px var(--accent2))}100%{background-position:-140% 0;filter:drop-shadow(0 0 8px var(--accent2))}}
+.art.style-neon{color:var(--accent2);-webkit-text-fill-color:var(--accent2);background:none;filter:none;text-shadow:0 0 8px var(--accent),0 0 18px color-mix(in srgb,var(--accent) 65%,transparent);animation:float 4.2s ease-in-out infinite,neonPulse 2.4s ease-in-out infinite}
+.art.style-matrix{color:var(--accent2);-webkit-text-fill-color:var(--accent2);background:none;filter:none;text-shadow:0 0 7px color-mix(in srgb,var(--accent2) 55%,transparent);animation:float 4.2s ease-in-out infinite,matrixPulse 3s ease-in-out infinite}
+.art.style-emoji,.art.style-emoji2{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:initial!important;color:inherit!important;filter:none;text-shadow:none;font:clamp(11px,2.5vw,18px)/1.12 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:.04em}
+.art.style-emoji2{animation:emoji2Smooth 4.8s ease-in-out infinite}
+@keyframes emoji2Smooth{0%,100%{transform:translateY(0) scale(.99);filter:brightness(1)}50%{transform:translateY(-4px) scale(1.015);filter:brightness(1.08)}}
+@keyframes neonPulse{0%,100%{opacity:.85;text-shadow:0 0 6px var(--accent),0 0 14px color-mix(in srgb,var(--accent) 50%,transparent)}50%{opacity:1;text-shadow:0 0 12px var(--accent2),0 0 24px var(--accent)}}
+@keyframes matrixPulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes halo{0%,100%{transform:scale(.92) rotate(0deg);opacity:.38}50%{transform:scale(1.08) rotate(18deg);opacity:.82}}
+.spark{position:absolute;color:var(--accent2);font-size:20px;animation:twinkle 2s infinite alternate;text-shadow:0 0 14px var(--accent2)}
+.orbit-symbol{position:absolute;left:50%;top:50%;font-size:clamp(22px,6vw,42px);opacity:0;filter:drop-shadow(0 0 12px var(--accent2));pointer-events:none;animation:orbitGlow 12s linear infinite}
+.orbit-symbol:nth-child(1){--dx:-130px;--dy:-92px;animation-delay:0s}
+.orbit-symbol:nth-child(2){--dx:132px;--dy:-78px;animation-delay:-3s}
+.orbit-symbol:nth-child(3){--dx:118px;--dy:105px;animation-delay:-6s}
+.orbit-symbol:nth-child(4){--dx:-125px;--dy:100px;animation-delay:-9s}
+@keyframes orbitGlow{0%{opacity:0;transform:translate(-50%,-50%) translate(0,0) scale(.55) rotate(-25deg)}12%,28%{opacity:.42}50%{opacity:.08;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.15) rotate(25deg)}72%{opacity:.38}100%{opacity:0;transform:translate(-50%,-50%) translate(0,0) scale(.55) rotate(-25deg)}}
+.s1{top:18%;left:17%}.s2{top:25%;right:18%;animation-delay:.7s}.s3{bottom:18%;left:25%;animation-delay:1.2s}.s4{bottom:20%;right:23%;animation-delay:.3s}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+.message{text-align:center;padding:20px 8px 10px}
+.message h2{font-weight:400;font-size:clamp(27px,6vw,38px);margin:0 0 12px;color:var(--accent2)}
+.message p{white-space:pre-wrap;font:15px/1.8 Arial,sans-serif;color:#f5e5eb;margin:0 auto;max-width:560px}
+.signature{margin-top:18px;color:var(--accent2);font-style:italic;font-size:20px}
+.controls{margin-top:18px}
+.controls h3{font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button,.choice{border:1px solid #ffffff25;background:#ffffff0b;color:var(--ink);border-radius:13px;padding:11px 9px;font:13px Arial,sans-serif;cursor:pointer;transition:.2s}
+button:hover,.choice:hover{border-color:var(--accent);background:#ffffff16}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+button.active,.choice.active{border-color:var(--accent);background:rgba(255,85,125,.18);background:color-mix(in srgb,var(--accent) 23%,transparent);box-shadow:0 0 0 1px var(--accent) inset}
+button.active[data-symbol],button.active[data-style],button.active[data-theme]{border-width:2px;font-weight:700;outline:2px solid color-mix(in srgb,var(--accent) 38%,transparent);outline-offset:1px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{flex:1;min-width:90px}
+#styles button{min-width:100px}
+label{display:block;color:var(--muted);font:12px Arial,sans-serif;margin:12px 0 6px}
+input,textarea{width:100%;border:1px solid #ffffff25;background:#120d16;color:white;border-radius:11px;padding:12px;font:14px Arial,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{flex:1;min-width:130px;padding:13px}
+.primary{background:var(--accent);color:#240d17;border-color:transparent;font-weight:bold}
+.note{text-align:center;color:#a98d9b;font:11px/1.5 Arial,sans-serif;margin:16px 0 0}
+.toast{min-height:18px;text-align:center;color:var(--accent2);font:12px Arial,sans-serif;margin-top:10px}
+footer{text-align:center;color:#a98d9b;font:11px Arial,sans-serif;margin:18px}
+@media(max-width:420px){.card{padding:14px}.stage{min-height:245px}.grid{gap:6px}.grid button{font-size:12px;padding:10px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">маленькое послание от сердца</div>
+<h1>Для тебя ❤️</h1>
+<div class="lead">Открытка, в которой можно оставить самые тёплые слова</div>
+</header>
+<section class="card" aria-label="Романтическая открытка">
+<div class="stage" aria-hidden="true">
+<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span>
+<span class="orbit-symbol" aria-hidden="true">&lt;3</span><span class="orbit-symbol" aria-hidden="true">✧</span><span class="orbit-symbol" aria-hidden="true">{ ♥ }</span><span class="orbit-symbol" aria-hidden="true">:::</span>
+<pre class="art style-volume" id="art" aria-label="Анимированный символ"></pre>
+</div>
+<div class="message">
+<h2 id="shownTitle">Ты делаешь мир прекраснее</h2>
+<p id="shownMessage">Пусть каждый твой день будет наполнен светом, нежностью и маленькими чудесами. Спасибо, что ты есть.</p>
+<div class="signature" id="shownFrom">С любовью</div>
+</div>
+</section>
+<section class="card controls" aria-label="Настройки открытки">
+<h3>1. Рисунок — выбери один</h3>
+<div class="grid" id="symbols" role="group" aria-label="Рисунок: выбери один вариант">
+<button type="button" data-symbol="heart">Сердце</button>
+<button type="button" data-symbol="bouquet">Букет</button>
+<button type="button" data-symbol="ring">Кольцо</button>
+<button type="button" data-symbol="saturn">Сатурн</button>
+<button type="button" data-symbol="star">Звезда</button>
+<button type="button" data-symbol="butterfly">Бабочка</button>
+</div>
+<h3>2. Стиль — выбери один</h3>
+<div class="choices" id="styles" role="group" aria-label="Стиль: выбери один вариант">
+<button type="button" data-style="volume">Объёмный</button>
+<button type="button" data-style="neon">Неон</button>
+<button type="button" data-style="matrix">Кодовый</button>
+<button type="button" data-style="emoji">Эмодзи</button>
+<button type="button" data-style="emoji2">Эмодзи 2.0</button>
+</div>
+<h3>3. Цвет — выбери один</h3>
+<div class="choices" id="themes" role="group" aria-label="Цвет: выбери один вариант">
+<button type="button" data-theme="ruby">Рубиновое</button>
+<button type="button" data-theme="sakura">Сакура</button>
+<button type="button" data-theme="gold">Золотое</button>
+</div>
+<h3>Твои слова</h3>
+<label for="title">Заголовок</label><input id="title" maxlength="70" value="Ты делаешь мир прекраснее">
+<label for="message">Послание</label><textarea id="message" maxlength="600">Пусть каждый твой день будет наполнен светом, нежностью и маленькими чудесами. Спасибо, что ты есть.</textarea>
+<label for="from">Подпись</label><input id="from" maxlength="50" value="С любовью">
+<div class="actions">
+<button type="button" class="primary" id="share">Скопировать ссылку</button>
+<button type="button" id="copyText">Скопировать текст</button>
+<button type="button" id="reset">Сбросить</button>
+</div>
+<div class="toast" id="selectionStatus" role="status" aria-live="polite">Выбрано 0 из 3. Нужно выбрать рисунок, стиль и цвет.</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="note">Выбери по одному варианту в каждом из трёх разделов. Предпросмотр меняется сразу после каждого нажатия; для готовой открытки нужны все три выбора.</p>
+</section>
+<footer>Сделано с теплом ✨</footer>
+</main>
+<script>
+"use strict";
+
+const defaults = {
+  symbol: "",
+  style: "",
+  theme: "",
+  title: "Ты делаешь мир прекраснее",
+  message: "Пусть каждый твой день будет наполнен светом, нежностью и маленькими чудесами. Спасибо, что ты есть.",
+  from: "С любовью"
+};
+
+const palettes = {
+  ruby: ["#170d19", "#251725", "#ff557d", "#ffc0ce"],
+  sakura: ["#21131d", "#39202e", "#ff91b5", "#ffd4e3"],
+  gold: ["#19150d", "#302515", "#e6b84f", "#ffe5a0"]
+};
+
+const allowedSymbols = ["heart", "bouquet", "ring", "saturn", "star", "butterfly"];
+const allowedStyles = ["volume", "neon", "matrix", "emoji", "emoji2"];
+
+const emojiThemes = {
+  heart: ["❤️", "💖", "💗", "✨"],
+  bouquet: ["🌸", "💐", "🌷", "✨"],
+  ring: ["💍", "💎", "✨", "🤍"],
+  saturn: ["🪐", "✨", "⭐", "💫"],
+  star: ["⭐", "🌟", "✨", "💫"],
+  butterfly: ["🦋", "✨", "🌸", "💫"]
+};
+
+const symbolFrames = {
+  heart: [
+[
+"        .::::.       .::::.        ",
+"      .:::::::::   :::::::::.      ",
+"     .:::::::::::::::::::::::.     ",
+"    .:::::::::::::::::::::::::.    ",
+"    ':::::::::::::::::::::::::'    ",
+"     ':::::::::::::::::::::::'     ",
+"       ':::::::::::::::::::'       ",
+"         ':::::::::::::::'         ",
+"           ':::::::::::'           ",
+"             ':::::::'             ",
+"               ':::'               ",
+"                 '                 "
+],
+[
+"        .::::.       .::::.        ",
+"      .::::::*::: :**:*:::::.      ",
+"     .::::::::::::::::::::::::.    ",
+"    .::*:::::::::::::::::::::*::.  ",
+"    ':::::::::::::::::::::::::'    ",
+"     ':::::::*:::::::::*:::::'     ",
+"       ':::::::::::::::::::'       ",
+"         '::::::*:*::::::'         ",
+"           ':::::::::::'           ",
+"             ':::..:::'            ",
+"               ':::::'             ",
+"                 ':'               "
+]
+  ],
+  bouquet: [
+[
+"           *      ✦      *         ",
+"        .-'-.  .-' '-.  .-'-.      ",
+"       (  ✿  )(   ❀   )(  ✿  )     ",
+"        '---'  '-----'  '---'      ",
+"          \\      |      /          ",
+"           \\     |     /           ",
+"            \\    |    /            ",
+"            /\\   |   /\\            ",
+"           /__\\__|__/__\\           ",
+"               |   |               ",
+"               |___|               "
+],
+[
+"        ✦         *         ✦      ",
+"        .-'-.  .-'✦'-.  .-'-.      ",
+"       (  ❀  )(   ✿   )(  ❀  )     ",
+"        '---'  '-----'  '---'      ",
+"          \\      |      /          ",
+"           \\   ✦ | ✦   /           ",
+"            \\    |    /            ",
+"            /\\   |   /\\            ",
+"           /__\\__|__/__\\           ",
+"               |   |               ",
+"               |___|               "
+]
+  ],
+  ring: [
+[
+"                 .:::.             ",
+"                .:::::.            ",
+"                 ':::'             ",
+"           .---------------.       ",
+"        .-'                 '-.    ",
+"      .'    .-----------.    '.  ",
+"     /    .'             '.    \\ ",
+"    |    /                 \\    |",
+"     \\   '.               .'   / ",
+"      '.   '-------------'   .'  ",
+"        '-.               .-'    ",
+"           '-------------'       "
+],
+[
+"                 .✦✦✦.             ",
+"                .::::::.           ",
+"                 '✦✦✦'             ",
+"           .---------------.       ",
+"        .-'       ✦         '-.    ",
+"      .'    .-----------.    '.  ",
+"     /    .'             '.    \\ ",
+"    |    /                 \\    |",
+"     \\   '.               .'   / ",
+"      '.   '-------------'   .'  ",
+"        '-.         ✦       .-'    ",
+"           '-------------'       "
+]
+  ],
+  saturn: [
+[
+"               .-------.           ",
+"            .-'         '-.        ",
+"          .'   .-------.   '.      ",
+"   ======/====/=========\\====\\=====",
+"  /     |    |  (     )  |    |    \\",
+"  \\=====\\====\\===========/====/=====",
+"          '.   '-------'   .'      ",
+"            '-.         .-'        ",
+"               '-------'           "
+],
+[
+"               .-------.           ",
+"            .-'         '-.        ",
+"          .'   .-------.   '.      ",
+"   ====✦/====/=========\\====\\✦====",
+"  /     |    |   ( ✦ )   |    |    \\",
+"  \\====✦\\====\\===========/====/✦====",
+"          '.   '-------'   .'      ",
+"            '-.         .-'        ",
+"               '-------'           "
+]
+  ],
+  star: [
+[
+"                 /\\                ",
+"                /  \\               ",
+"               /    \\              ",
+"       _______/      \\_______      ",
+"       \\                    /      ",
+"        \\      /\\  /\\      /       ",
+"         \\    /  \\/  \\    /        ",
+"          \\  /        \\  /         ",
+"           \\/          \\/          ",
+"           /            \\          ",
+"          /______________\\         "
+],
+[
+"                 /✦\\               ",
+"                /  \\               ",
+"               /    \\              ",
+"       _______/  ✦   \\_______      ",
+"       \\                    /      ",
+"        \\      /\\  /\\      /       ",
+"         \\    /  \\/  \\    /        ",
+"          \\  /   ✦    \\  /         ",
+"           \\/          \\/          ",
+"           /            \\          ",
+"          /______________\\         "
+]
+  ],
+  butterfly: [
+[
+"       .===-.           .-===.     ",
+"     .'      '.       .'      '.   ",
+"    /          '.   .'          \\  ",
+"   |             '.'             | ",
+"    \\           .:::..          /  ",
+"     '.       .'  |  '.       .'   ",
+"       '-----'    |    '-----'     ",
+"         /  \\     |     /  \\       ",
+"        /    \\    |    /    \\      ",
+"       '      '   |   '      '     ",
+"                  V                "
+],
+[
+"       .===-.     |     .-===.     ",
+"     .'      '.   |   .'      '.   ",
+"    /          '. | .'          \\  ",
+"   |             ':`             | ",
+"    \\           .:::..          /  ",
+"     '.       .'  |  '.       .'   ",
+"       '-----'    |    '-----'     ",
+"         /  \\     |     /  \\       ",
+"        /    \\    |    /    \\      ",
+"       '      '   |   '      '     ",
+"                  V                "
+]
+  ]
+};
+
+const $ = id => document.getElementById(id);
+let state = { ...defaults };
+let frameTick = 0;
+
+function getArtText() {
+  if (!state.symbol) return "Выбери рисунок";
+  const frames = symbolFrames[state.symbol] || symbolFrames.heart;
+  const baseFrame = frames[0];
+  const raw = frames[frameTick % frames.length].join("\n");
+
+  if (state.style === "emoji" || state.style === "emoji2") {
+    const pool = emojiThemes[state.symbol] || emojiThemes.heart;
+    return baseFrame.map((line, r) => {
+      let out = "";
+      for (let c = 0; c < line.length; c += 2) {
+        const ch = line[c];
+        if (ch === " ") {
+          out += "　";
+        } else if (state.style === "emoji2") {
+          const wave = Math.sin(r * 0.45 + c * 0.25 + frameTick * 0.35);
+          const idx = wave > 0.72 ? 3 : ((r + Math.floor(c / 2)) % 3);
+          out += pool[idx];
+        } else {
+          out += pool[(r + Math.floor(c / 2)) % 3];
+        }
+      }
+      return out;
+    }).join("\n");
+  }
+
+  if (state.style !== "matrix") return raw;
+  const codeGlyphs = ["0", "1", "+", "*", ":", "."];
+  let idx = frameTick;
+  return raw.replace(/[.:*✦✿❀]/g, ch => {
+    if (ch === "✦" || ch === "✿" || ch === "❀") return ch;
+    const glyph = codeGlyphs[idx % codeGlyphs.length];
+    idx += 1;
+    return glyph;
+  });
+}
+
+function showToast(message) {
+  $("toast").textContent = message;
+}
+
+function render(syncInputs = false) {
+  const allChosen = Boolean(state.symbol && state.style && state.theme);
+  const artEl = $("art");
+  artEl.textContent = getArtText();
+  artEl.className = "art style-" + (state.style || "volume");
+
+  const isEmoji = state.style === "emoji" || state.style === "emoji2";
+  if (isEmoji) {
+    artEl.style.color = "";
+    artEl.style.webkitTextFillColor = "";
+  } else {
+    const accent2 = (palettes[state.theme] || palettes.ruby)[3];
+    artEl.style.color = accent2;
+    artEl.style.webkitTextFillColor = accent2;
+  }
+
+  $("shownTitle").textContent = state.title || "Для тебя";
+  $("shownMessage").textContent = state.message;
+  $("shownFrom").textContent = state.from;
+
+  if (syncInputs) {
+    $("title").value = state.title;
+    $("message").value = state.message;
+    $("from").value = state.from;
+  }
+
+  document.querySelectorAll("button[data-symbol]").forEach(button => {
+    const selected = button.dataset.symbol === state.symbol;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  document.querySelectorAll("button[data-style]").forEach(button => {
+    const selected = button.dataset.style === state.style;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  document.querySelectorAll("button[data-theme]").forEach(button => {
+    const selected = button.dataset.theme === state.theme;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  const shareButton = $("share");
+  if (shareButton) {
+    shareButton.disabled = !allChosen;
+    shareButton.setAttribute("aria-disabled", String(!allChosen));
+    shareButton.title = allChosen ? "Скопировать готовую открытку" : "Сначала выбери рисунок, стиль и цвет";
+  }
+  const status = $("selectionStatus");
+  if (status) {
+    const count = [state.symbol, state.style, state.theme].filter(Boolean).length;
+    status.textContent = count === 3
+      ? "Все три параметра выбраны — открытка готова ❤️"
+      : `Выбрано ${count} из 3. Нужно выбрать рисунок, стиль и цвет.`;
+  }
+
+  const palette = palettes[state.theme] ? palettes[state.theme] : palettes.ruby;
+  document.documentElement.style.setProperty("--bg", palette[0]);
+  document.documentElement.style.setProperty("--panel", palette[1]);
+  document.documentElement.style.setProperty("--accent", palette[2]);
+  document.documentElement.style.setProperty("--accent2", palette[3]);
+}
+
+function updateTextFromInputs() {
+  state.title = $("title").value.slice(0, 70);
+  state.message = $("message").value.slice(0, 600);
+  state.from = $("from").value.slice(0, 50);
+  render(false);
+}
+
+function encodeState() {
+  const bytes = new TextEncoder().encode(JSON.stringify(state));
+  let binary = "";
+  bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+  const base64 = btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+  return "#card=" + base64;
+}
+
+function decodeState() {
+  const match = location.hash.match(/(?:^#|&)card=([A-Za-z0-9_-]+)/);
+  if (!match) return;
+
+  try {
+    let base64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+    if (base64.length % 4 === 1) return;
+    base64 += "=".repeat((4 - base64.length % 4) % 4);
+
+    const binary = atob(base64);
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
+
+    state = {
+      symbol: allowedSymbols.includes(parsed.symbol) ? parsed.symbol : defaults.symbol,
+      style: allowedStyles.includes(parsed.style) ? parsed.style : defaults.style,
+      theme: Object.prototype.hasOwnProperty.call(palettes, parsed.theme) ? parsed.theme : defaults.theme,
+      title: typeof parsed.title === "string" ? parsed.title.slice(0, 70) : defaults.title,
+      message: typeof parsed.message === "string" ? parsed.message.slice(0, 600) : defaults.message,
+      from: typeof parsed.from === "string" ? parsed.from.slice(0, 50) : defaults.from
+    };
+  } catch (error) {
+    state = { ...defaults };
+  }
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {}
+  }
+
+  const helper = document.createElement("textarea");
+  helper.value = text;
+  helper.setAttribute("readonly", "");
+  helper.style.position = "fixed";
+  helper.style.opacity = "0";
+  helper.style.pointerEvents = "none";
+  document.body.appendChild(helper);
+  helper.select();
+  helper.setSelectionRange(0, helper.value.length);
+
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+  helper.remove();
+  return copied;
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button[data-symbol], button[data-style], button[data-theme]");
+  if (!button) return;
+
+  if (button.hasAttribute("data-symbol")) {
+    state.symbol = button.dataset.symbol;
+  } else if (button.hasAttribute("data-style")) {
+    state.style = button.dataset.style;
+  } else if (button.hasAttribute("data-theme")) {
+    state.theme = button.dataset.theme;
+  }
+
+  render(false);
+});
+
+["title", "message", "from"].forEach(id => {
+  $(id).addEventListener("input", updateTextFromInputs);
+});
+
+$("share").addEventListener("click", async () => {
+  updateTextFromInputs();
+  const url = new URL(location.href);
+  url.hash = encodeState().slice(1);
+  const shareUrl = url.toString();
+  const copied = await copyText(shareUrl);
+  showToast(copied
+    ? "Ссылка скопирована — отправь её близкому человеку ❤️"
+    : "Не удалось скопировать автоматически. Скопируй ссылку из адресной строки: " + url);
+});
+
+$("copyText").addEventListener("click", async () => {
+  updateTextFromInputs();
+  const text = [state.title, state.message, state.from].filter(Boolean).join("\n\n");
+  const copied = await copyText(text);
+  showToast(copied
+    ? "Текст открытки скопирован ❤️"
+    : "Автоматическое копирование недоступно. Выдели и скопируй текст: " + text);
+});
+
+$("reset").addEventListener("click", () => {
+  state = { ...defaults };
+  history.replaceState(null, "", location.pathname + location.search);
+  render(true);
+  showToast("Открытка сброшена");
+});
+
+decodeState();
+const isSharedCard = /(?:^#|&)card=[A-Za-z0-9_-]+/.test(location.hash)
+  && Boolean(state.symbol && state.style && state.theme);
+if (isSharedCard) {
+  document.body.classList.add("recipient-view");
+  document.title = (state.title || "Открытка для тебя") + " ❤️";
+}
+render(true);
+
+const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reducedMotion) {
+  setInterval(() => {
+    if (!state.symbol) return;
+    frameTick += 1;
+    $("art").textContent = getArtText();
+  }, 550);
+}
+</script>
+</body>
+</html>
